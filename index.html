@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI YouTube SEO Tool</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f4f4f4;
+text-align:center;
+padding:40px;
+}
+
+textarea{
+width:80%;
+height:120px;
+padding:10px;
+}
+
+button{
+padding:12px 25px;
+background:#ff0000;
+color:white;
+border:none;
+font-size:16px;
+cursor:pointer;
+}
+
+#result{
+margin-top:30px;
+background:white;
+padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>AI YouTube SEO Generator</h1>
+
+<p>Enter your video topic or script</p>
+
+<textarea id="topic"></textarea>
+
+<br><br>
+
+<button onclick="generate()">Generate SEO</button>
+
+<div id="result"></div>
+
+<script>
+
+async function generate(){
+
+let topic=document.getElementById("topic").value
+
+let prompt = "Create YouTube SEO for topic: " + topic +
+". Give 1 viral title, SEO description, 30 tags and 10 hashtags."
+
+let response = await fetch("https://api.openai.com/v1/chat/completions",{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"Authorization":"Bearer YOUR_API_KEY"
+},
+
+body:JSON.stringify({
+model:"gpt-4o-mini",
+messages:[
+{role:"user",content:prompt}
+]
+})
+
+})
+
+let data=await response.json()
+
+document.getElementById("result").innerHTML=
+data.choices[0].message.content
+
+}
+
+</script>
+
+</body>
+
+</html>
